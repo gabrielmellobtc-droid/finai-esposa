@@ -168,6 +168,46 @@ input, select { background-color: #171d2e !important; color: #e8ecf4 !important;
 .pin-btn:hover{background:#1e2840;border-color:#00c896;color:#00c896}
 .pin-btn:active{transform:scale(0.94)}
 .pin-error{color:#ff6b6b;font-size:13px;margin-top:12px;height:20px;font-weight:600}
+
+/* MOBILE iOS FIX */
+@media (max-width: 768px) {
+  input, select {
+    font-size: 16px !important; /* evita zoom no iOS */
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 8px !important;
+  }
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    background: #171d2e;
+    color: #e8ecf4;
+    border: 1px solid #1e2840;
+    border-radius: 8px;
+  }
+  input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+    color: #e8ecf4;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7799' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px !important;
+  }
+  .form-row { grid-template-columns: 1fr !important; }
+  .tabs { gap: 2px; padding: 10px 8px 0; }
+  .tab { padding: 6px 10px; font-size: 12px; }
+  main { padding: 12px 10px; }
+  .kpi-grid { grid-template-columns: 1fr 1fr !important; }
+  .kpi-value { font-size: 18px !important; }
+  .modal { padding: 18px 16px; }
+  table { font-size: 12px; }
+  td { padding: 8px 6px; }
+}
 </style>
 </head>
 <body>
@@ -1337,6 +1377,12 @@ function checkPin(){
 if(sessionStorage.getItem('finai_auth_esposa')==='1'){
   document.getElementById('loginScreen').style.display='none';
 }
+
+
+// Fix mobile - repopular selects ao abrir modal
+document.getElementById('modal').addEventListener('touchstart', function(){
+  populateCatSelect();
+}, {once: false, passive: true});
 
 // INIT
 renderAll();
